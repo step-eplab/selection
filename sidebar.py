@@ -29,8 +29,6 @@ def update_from_select():
     st.session_state.p_slider = p
 
 def run(dir_CLC, dir_BLS, path_per):
-    st.sidebar.markdown('# Folded LC')
-    
     ###### Folded LC
     st.sidebar.markdown('# Folded LC')
     
