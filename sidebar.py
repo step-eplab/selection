@@ -46,7 +46,8 @@ def run(dir_CLC, dir_BLS, path_per):
         G_inx_pdg = st.session_state.G_inx_pdg
     
     # widgets
-    only_with_pdg = st.sidebar.checkbox('g_inx with PDG only')
+    only_with_pdg = st.sidebar.checkbox('g_inx with PDG only',
+                                        help="Показывать только те индексы, у которых есть периодограмма")
     if only_with_pdg:
         G_inx = G_inx[np.isin(G_inx, G_inx_pdg)]
     
@@ -54,17 +55,21 @@ def run(dir_CLC, dir_BLS, path_per):
     g_inx = c_s0_00.selectbox(
                             label=f'g_inx (len {len(G_inx)})',
                             options=G_inx,
-                            index=0
+                            index=0,
+                            help="Выбрать/ввести индекс"
                             )
     i_lc = c_s0_01.selectbox(
                             label='lc_name',
                             options=np.arange(10),
-                            index=0
+                            index=0,
+                            help='Выбрать версию CLC (отличаются звездой сравнения)'
                             )
     
     c10, c11 = st.sidebar.columns(2)
-    flc_norm_lvl = c10.checkbox('Norm FLC lvl')
-    show_clc = c10.checkbox('Show CLC')
+    flc_norm_lvl = c10.checkbox('Norm FLC lvl',
+                                help='Смещать медиану точек одного периода на 0')
+    show_clc = c10.checkbox('Show CLC',
+                            help='Показать полные кривые блеска и периодограмму. Требует больше вычислительных ресурсов (замедляет процесс, без надобности отключать). Настройки отображения устанавливать в разделе Calibrated LC')
     ### period fields
     p_win0 = 50
     # initialisation
@@ -96,7 +101,8 @@ def run(dir_CLC, dir_BLS, path_per):
                 key="p_select",
                 index=None,
                 on_change=update_from_select,
-                placeholder=f'Choose from {len(p_wins)} p_wins'
+                placeholder=f'Choose from {len(p_wins)} p_wins',
+                help='Если звезда есть в Periods_F5.xlsx, то можно выбрать периоды из таблицы'
                 )
     # p_win from slider
     st.sidebar.slider(
@@ -105,7 +111,8 @@ def run(dir_CLC, dir_BLS, path_per):
         max_value=200.0,
         step=0.1,
         key="p_slider",
-        on_change=update_from_slider
+        on_change=update_from_slider,
+        help='Ввести период'
     ) 
     # p_win from input
     c_s1_01, c_s1_02 = st.sidebar.columns(2)
@@ -114,7 +121,8 @@ def run(dir_CLC, dir_BLS, path_per):
         min_value=0.1,
         max_value=3600.0,
         value=1.0,
-        step=1.0
+        step=1.0,
+        help='Шаг изменения в секундах для точной настройки периода'
     )
     c_s1_02.number_input(
         "Период, ч (точно)",
@@ -123,7 +131,7 @@ def run(dir_CLC, dir_BLS, path_per):
         step=dt / 3600,
         key="p_input",
         format="%.5f",
-        on_change=update_from_input
+        on_change=update_from_input,
     )
     
     ### FLC plot settings
@@ -135,14 +143,16 @@ def run(dir_CLC, dir_BLS, path_per):
         min_value=0.1,
         max_value=100.0,
         value=1.0,
-        step=1.0
+        step=1.0,
+        help='Коэффициент к выбранному периоду для FLC (если 2, то будет отображаться FLC с периодом 2P и т.д.)'
     )
     fi0 = c_s1_11.number_input(
         'fi0',
         min_value=0.0,
         max_value=1.0,
         value=0.0,
-        step=0.1
+        step=0.1,
+        help='Смещение по фазе относительно начального положения'
     )
     # sigma, n_clip for FLC sigma_clip
     c_s1_20, c_s1_21 = st.sidebar.columns(2)
@@ -151,12 +161,14 @@ def run(dir_CLC, dir_BLS, path_per):
         min_value=0,
         max_value=100,
         value=10,
+        help='Стандартное отклонение sigma для sigma_clip FLC (отбрасываются все точки, лежащие дальше, чем sigma от median sigma_n раз)'
         )
     n_clip = c_s1_21.number_input(
         'sigma_n',
         min_value=0,
         max_value=10,
-        value=1,    
+        value=1,   
+        help='Количество повторений для sigma_clip FLC (отбрасываются все точки, лежащие дальше, чем sigma от median sigma_n раз)'
         )
     
     c_s1_30, c_s1_31 = st.sidebar.columns(2)
@@ -165,7 +177,8 @@ def run(dir_CLC, dir_BLS, path_per):
         min_value=24,
         max_value=1000,
         value=24,
-        step=5
+        step=5,
+        help='Количество точек для усредненной линии'
         )
     
     ###### Calibrated LC
@@ -178,25 +191,29 @@ def run(dir_CLC, dir_BLS, path_per):
         min_value=0,
         max_value=100,
         value=10,
+        help='Стандартное отклонение sigma для sigma_clip CLC (отбрасываются все точки, лежащие дальше, чем sigma от median sigma_n раз)'
         )
     n_clip2 = c_s2_11.number_input(
         'sigma_n2',
         min_value=0,
         max_value=10,
-        value=1,    
+        value=1,
+        help='Количество повторений для sigma_clip CLC (отбрасываются все точки, лежащие дальше, чем sigma от median sigma_n раз)'
         )
     # N -> num of LC, df_gap -> df between lc in sigma for CLC 
     N = c_s2_20.number_input(
         'N_lc',
         min_value=1,
         max_value=10,
-        value=3
+        value=3,
+        help='Количество кривых блеска CLC (соответствуют lc_name в FLC)'
         )
     df_gap = c_s2_21.number_input(
         'df_gap_lc (sigma)',
         min_value=0,
         max_value=10,
-        value=2
+        value=2,
+        help='Расстояние между median кривых блеска CLC в единицах станртных отклонений sigma'
         )
     
     return g_inx, i_lc,  flc_norm_lvl, show_clc, k_fold, fi0, sigma, n_clip, n_av, sigma2, n_clip2, N, df_gap
