@@ -1,0 +1,8 @@
+len of objects (input) : 127
+len of objects (output: BLS) : 92
+
+
+path to LC for search : /home/fedora/astronomy/STEP/main/results/lightcurves/V7/F5/CLC/CLCF
+directory for result : /home/fedora/astronomy/STEP/main/results/search/F5/CLCF/search/search_test3
+minum lenght of LC for analysis (hours) : 120
+minum lenght of LC for analysis (points) : 5000

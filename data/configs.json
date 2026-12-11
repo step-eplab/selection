@@ -1,0 +1,7 @@
+{
+"dir_CLC": "./data/CLCF/",
+"dir_BLS": "./data/BLS/",
+"path_per": "./data/Periods_F5.xlsx",
+"dir_conf": "./data/configs/"
+}
+
