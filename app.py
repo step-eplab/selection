@@ -12,7 +12,7 @@ import streamlit as st
 from sidebar import run as run_sidebar
 from page import run as run_page
 
-config_path = '../configs.json'
+config_path = './data/configs.json'
 
 with open(config_path, 'r') as file:
     configs = json.load(file)
